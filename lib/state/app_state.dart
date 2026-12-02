@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/widgets.dart';
 
@@ -11,17 +12,66 @@ import '../services/social_service.dart';
 /// Uygulama durumu. Giriş yapılmadıysa örnek veriyle (bellekte) çalışır;
 /// [connect] çağrılınca arkadaşlar, ilerleme ve sohbet Firebase ile senkronlanır.
 class AppState extends ChangeNotifier {
-  AppState({List<MediaTitle>? catalog}) : _catalog = catalog ?? data.titles;
+  AppState({List<MediaTitle>? catalog, Locale? locale, this.onLocaleChanged})
+      : _catalog = catalog ?? data.titles,
+        // ignore: prefer_initializing_formals
+        _locale = locale;
 
   List<MediaTitle> _catalog;
   bool loadingCatalog = false;
 
-  /// Kataloğu gerçek kaynaktan (TMDB) yükler; hata olursa örnek veride kalır.
-  Future<void> loadCatalog(Future<List<MediaTitle>> Function() source) async {
+  // ---------- Dil ----------
+
+  Locale? _locale;
+
+  /// Kullanıcının seçtiği dil; null ise telefonun dili kullanılır.
+  Locale? get locale => _locale;
+
+  /// Dil değişince çağrılır (seçimi cihaza kaydetmek için).
+  final void Function(Locale? locale)? onLocaleChanged;
+
+  /// Telefonun dili ya da seçilen dil; desteklenmiyorsa İngilizce.
+  Locale get effectiveLocale {
+    final wanted = _locale ?? PlatformDispatcher.instance.locale;
+    return switch (wanted.languageCode) {
+      'tr' => const Locale('tr'),
+      'ro' => const Locale('ro'),
+      _ => const Locale('en'),
+    };
+  }
+
+  /// TMDB'nin beklediği dil kodu (tür adları ve özetler bu dilde gelir).
+  String get catalogLanguage => switch (effectiveLocale.languageCode) {
+        'tr' => 'tr-TR',
+        'ro' => 'ro-RO',
+        _ => 'en-US',
+      };
+
+  void setLocale(Locale? locale) {
+    if (locale == _locale) return;
+    _locale = locale;
+    onLocaleChanged?.call(locale);
+    notifyListeners();
+    if (_catalogSource != null) _reloadCatalog();
+  }
+
+  // ---------- Katalog ----------
+
+  Future<List<MediaTitle>> Function(String language)? _catalogSource;
+
+  /// Kataloğu gerçek kaynaktan (TMDB) seçili dilde yükler; hata olursa örnek veride kalır.
+  Future<void> loadCatalog(Future<List<MediaTitle>> Function(String language) source) {
+    _catalogSource = source;
+    return _reloadCatalog();
+  }
+
+  Future<void> _reloadCatalog() async {
+    final source = _catalogSource;
+    if (source == null) return;
     loadingCatalog = true;
     notifyListeners();
     try {
-      final list = await source();
+      final list = await source(catalogLanguage);
       if (list.isNotEmpty) _catalog = list;
     } catch (e) {
       debugPrint('Katalog yüklenemedi, örnek veri kullanılıyor: $e');
@@ -114,7 +164,7 @@ class AppState extends ChangeNotifier {
   /// Arkadaş koduyla arkadaş ekler; eklenen kişinin adını döndürür.
   Future<String> addFriend(String code) {
     final s = _social;
-    if (s == null) throw const FriendError('Arkadaş eklemek için giriş yapmalısın.');
+    if (s == null) throw const FriendError(FriendErrorCode.signInRequired);
     return s.addFriendByCode(code);
   }
 
@@ -123,9 +173,9 @@ class AppState extends ChangeNotifier {
   /// Bulutta: tüm arkadaşlar bir grup, her arkadaş ayrıca ikili grup.
   List<Group> get groups {
     if (!isOnline) return data.groups;
-    if (_friends.isEmpty) return const [Group(id: 'solo', name: 'Sadece ben', memberIds: [data.me])];
+    if (_friends.isEmpty) return const [Group(id: 'solo', name: 'solo', memberIds: [data.me])];
     return [
-      Group(id: 'all', name: 'Tüm arkadaşlarım', memberIds: [data.me, ..._friends.map((f) => f.id)]),
+      Group(id: 'all', name: 'all', memberIds: [data.me, ..._friends.map((f) => f.id)]),
       for (final f in _friends) Group(id: 'p-${f.id}', name: f.name, memberIds: [data.me, f.id]),
     ];
   }

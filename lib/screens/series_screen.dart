@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n_helpers.dart';
+
 import '../logic/spoiler.dart';
 import '../state/app_state.dart';
 import 'series_detail_screen.dart';
@@ -16,7 +18,7 @@ class SeriesScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
       children: [
-        GradientText('Dizilerim', style: Theme.of(context).textTheme.headlineMedium),
+        GradientText(context.l.navSeries, style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 8),
         for (final t in app.mySeries)
           Card(
@@ -26,8 +28,8 @@ class SeriesScreen extends StatelessWidget {
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('${app.progressOf('me', t.id).label} · '
-                      '${app.friendsWatching(t).length} arkadaş izliyor'),
+                  Text('${episodeLabel(context.l, app.progressOf('me', t.id))} · '
+                      '${context.l.friendsWatching(app.friendsWatching(t).length)}'),
                   const SizedBox(height: 4),
                   GradientProgress(
                     value: SpoilerGuard.watchedCount(t, app.progressOf('me', t.id)) / t.totalEpisodes,
@@ -35,7 +37,7 @@ class SeriesScreen extends StatelessWidget {
                 ],
               ),
               trailing: IconButton(
-                tooltip: 'Sonraki bölümü izledim',
+                tooltip: context.l.markNextWatched,
                 icon: const Icon(Icons.check_circle_outline),
                 onPressed: () => app.markNextWatched(t),
               ),
@@ -47,13 +49,13 @@ class SeriesScreen extends StatelessWidget {
           ),
         if (app.otherSeries.isNotEmpty) ...[
           const SizedBox(height: 24),
-          Text('Takibe al', style: Theme.of(context).textTheme.titleMedium),
+          Text(context.l.startFollowing, style: Theme.of(context).textTheme.titleMedium),
           for (final t in app.otherSeries)
             ListTile(
               leading: PosterBox(title: t, size: 36),
               title: Text(t.name),
-              subtitle: Text('${app.friendsWatching(t).length} arkadaş izliyor'),
-              trailing: FilledButton.tonal(onPressed: () => app.followSeries(t), child: const Text('Takip et')),
+              subtitle: Text(context.l.friendsWatching(app.friendsWatching(t).length)),
+              trailing: FilledButton.tonal(onPressed: () => app.followSeries(t), child: Text(context.l.follow)),
             ),
         ],
       ],

@@ -1,5 +1,6 @@
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:izleyelim/l10n/l10n_helpers.dart';
 import 'package:izleyelim/screens/login_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +9,9 @@ void main() {
     final auth = MockFirebaseAuth();
     String? gotName;
     await tester.pumpWidget(MaterialApp(
+      locale: const Locale('tr'),
+      supportedLocales: supportedAppLocales,
+      localizationsDelegates: appLocalizationsDelegates,
       home: LoginScreen(auth: auth, onSignedIn: (_, name) => gotName = name, onTryDemo: () {}),
     ));
 

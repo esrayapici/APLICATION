@@ -95,8 +95,8 @@ class SocialService {
     final code = rawCode.trim().toUpperCase();
     final codeDoc = await _db.collection('friendCodes').doc(code).get();
     final friendUid = codeDoc.data()?['uid'] as String?;
-    if (friendUid == null) throw const FriendError('Bu kodla bir kullanıcı bulunamadı.');
-    if (friendUid == uid) throw const FriendError('Bu senin kendi kodun.');
+    if (friendUid == null) throw const FriendError(FriendErrorCode.notFound);
+    if (friendUid == uid) throw const FriendError(FriendErrorCode.ownCode);
 
     final since = FieldValue.serverTimestamp();
     // Sıra önemli: kurallar, karşı tarafa yazmadan önce bizim tarafın var olmasını ister.
@@ -184,9 +184,12 @@ class SocialService {
       });
 }
 
+enum FriendErrorCode { notFound, ownCode, signInRequired }
+
+/// Arkadaş ekleme hatası. Metni arayüz, seçili dile göre gösterir.
 class FriendError implements Exception {
-  const FriendError(this.message);
-  final String message;
+  const FriendError(this.code);
+  final FriendErrorCode code;
   @override
-  String toString() => message;
+  String toString() => 'FriendError($code)';
 }

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n_helpers.dart';
+
 import '../theme.dart';
 import 'fx.dart';
 import 'match_screen.dart';
@@ -17,14 +19,14 @@ class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
   static const _pages = [MatchScreen(), SeriesScreen(), ProfileScreen()];
-  static const _tabs = [
-    (Icons.favorite_outline, Icons.favorite, 'Eşleş'),
-    (Icons.live_tv_outlined, Icons.live_tv, 'Dizilerim'),
-    (Icons.person_outline, Icons.person, 'Profil'),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l = context.l;
+    final tabs = [
+      (Icons.favorite_outline, Icons.favorite, l.navMatch),
+      (Icons.live_tv_outlined, Icons.live_tv, l.navSeries),
+      (Icons.person_outline, Icons.person, l.navProfile),
+    ];
     return AuroraBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
@@ -44,12 +46,12 @@ class _HomeShellState extends State<HomeShell> {
             padding: const EdgeInsets.all(6),
             child: Row(
               children: [
-                for (var i = 0; i < _tabs.length; i++)
+                for (var i = 0; i < tabs.length; i++)
                   Expanded(
                     child: _NavItem(
-                      icon: _tabs[i].$1,
-                      selectedIcon: _tabs[i].$2,
-                      label: _tabs[i].$3,
+                      icon: tabs[i].$1,
+                      selectedIcon: tabs[i].$2,
+                      label: tabs[i].$3,
                       selected: i == _index,
                       onTap: () => setState(() => _index = i),
                     ),

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n_helpers.dart';
+
 import '../logic/spoiler.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
@@ -58,8 +60,8 @@ class _EpisodeChatScreenState extends State<EpisodeChatScreen> {
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
               shared == EpisodeRef.none
-                  ? 'Henüz ortak izlediğiniz bölüm yok'
-                  : 'Güvenli bölge: ${shared.label}\'e kadar',
+                  ? context.l.noSharedEpisode
+                  : context.l.safeZone(episodeLabel(context.l, shared)),
               style: TextStyle(color: scheme.primary),
             ),
           ),
@@ -76,15 +78,15 @@ class _EpisodeChatScreenState extends State<EpisodeChatScreen> {
                   padding: const EdgeInsets.all(12),
                   children: [
                     if (snap.hasError)
-                      const Text('Mesajlar yüklenemedi. Bağlantını kontrol et.'),
+                      Text(context.l.messagesLoadError),
                     for (final m in messages) _Bubble(message: m, visible: SpoilerGuard.canSee(m, mine)),
                     if (app.isOnline && mine < theirs)
-                      const Padding(
-                        padding: EdgeInsets.all(12),
+                      Padding(
+                        padding: const EdgeInsets.all(12),
                         child: Text(
-                          'Arkadaşın senden önde. Sonraki bölümlerin mesajları sen izledikçe açılır.',
+                          context.l.friendAheadHint,
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12),
+                          style: const TextStyle(fontSize: 12),
                         ),
                       ),
                   ],
@@ -97,13 +99,13 @@ class _EpisodeChatScreenState extends State<EpisodeChatScreen> {
             child: Padding(
               padding: const EdgeInsets.all(8),
               child: target == null
-                  ? const Text('İkiniz de en az bir bölüm izleyince sohbet açılır.')
+                  ? Text(context.l.chatOpensHint)
                   : Row(
                       children: [
                         DropdownButton<EpisodeRef>(
                           value: target,
                           items: [
-                            for (final ep in postable) DropdownMenuItem(value: ep, child: Text(ep.label)),
+                            for (final ep in postable) DropdownMenuItem(value: ep, child: Text(episodeLabel(context.l, ep))),
                           ],
                           onChanged: (ep) => setState(() => _target = ep),
                         ),
@@ -111,7 +113,7 @@ class _EpisodeChatScreenState extends State<EpisodeChatScreen> {
                         Expanded(
                           child: TextField(
                             controller: _controller,
-                            decoration: const InputDecoration(hintText: 'Mesaj yaz', border: OutlineInputBorder()),
+                            decoration: InputDecoration(hintText: context.l.typeMessage, border: const OutlineInputBorder()),
                             onSubmitted: (_) => _send(app, t, target),
                           ),
                         ),
@@ -157,15 +159,15 @@ class _Bubble extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${app.nameOf(message.authorId)} · ${message.episode.label}',
+            Text('${personName(context.l, app, message.authorId)} · ${episodeLabel(context.l, message.episode)}',
                 style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
             visible
                 ? Text(message.text)
-                : const Row(mainAxisSize: MainAxisSize.min, children: [
-                    Icon(Icons.lock_outline, size: 16, color: AppColors.accent),
-                    SizedBox(width: 6),
-                    Flexible(child: Text('Spoiler gizlendi. Bu bölümü izleyince açılır.')),
+                : Row(mainAxisSize: MainAxisSize.min, children: [
+                    const Icon(Icons.lock_outline, size: 16, color: AppColors.accent),
+                    const SizedBox(width: 6),
+                    Flexible(child: Text(context.l.spoilerHidden)),
                   ]),
           ],
         ),

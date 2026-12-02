@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n_helpers.dart';
+
 import '../logic/spoiler.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
@@ -27,20 +29,25 @@ class SeriesDetailScreen extends StatelessWidget {
           Row(children: [
             PosterBox(title: t, size: 64),
             const SizedBox(width: 16),
-            Expanded(child: Text('Sen: ${mine.label}\n${SpoilerGuard.watchedCount(t, mine)}/${t.totalEpisodes} bölüm')),
+            Expanded(
+              child: Text(
+                '${context.l.youAt(episodeLabel(context.l, mine))}\n'
+                '${context.l.episodesWatched(SpoilerGuard.watchedCount(t, mine), t.totalEpisodes)}',
+              ),
+            ),
           ]),
           const SizedBox(height: 24),
-          Text('Arkadaşlar', style: Theme.of(context).textTheme.titleMedium),
-          if (app.friendsWatching(t).isEmpty) const Text('Bu diziyi izleyen arkadaşın yok.'),
+          Text(context.l.friends, style: Theme.of(context).textTheme.titleMedium),
+          if (app.friendsWatching(t).isEmpty) Text(context.l.noFriendWatching),
           for (final f in app.friendsWatching(t))
             _FriendRow(title: t, friend: f, mine: mine, theirs: app.progressOf(f.id, t.id)),
           const SizedBox(height: 24),
-          Text('Bölümler', style: Theme.of(context).textTheme.titleMedium),
-          const Text('Son izlediğin bölüme dokun.', style: TextStyle(fontSize: 12)),
+          Text(context.l.episodes, style: Theme.of(context).textTheme.titleMedium),
+          Text(context.l.tapLastWatched, style: const TextStyle(fontSize: 12)),
           for (var s = 0; s < t.seasons.length; s++) ...[
             Padding(
               padding: const EdgeInsets.only(top: 12, bottom: 4),
-              child: Text('Sezon ${s + 1}'),
+              child: Text(context.l.seasonN(s + 1)),
             ),
             Wrap(
               spacing: 6,
@@ -58,7 +65,7 @@ class SeriesDetailScreen extends StatelessWidget {
           const SizedBox(height: 16),
           TextButton(
             onPressed: () => app.setProgress(t, EpisodeRef.none),
-            child: const Text('İlerlemeyi sıfırla'),
+            child: Text(context.l.resetProgress),
           ),
         ],
       ),
@@ -82,10 +89,10 @@ class _FriendRow extends StatelessWidget {
       leading: CircleAvatar(child: Text(friend.name.characters.first)),
       title: Text(friend.name),
       // Arkadaş öndeyse tam bölümünü göstermiyoruz: bölüm numarası bile ipucu olabilir.
-      subtitle: Text(ahead ? 'Senden önde' : theirs.label),
+      subtitle: Text(ahead ? context.l.aheadOfYou : episodeLabel(context.l, theirs)),
       trailing: FilledButton.tonalIcon(
         icon: const Icon(Icons.chat_bubble_outline),
-        label: const Text('Sohbet'),
+        label: Text(context.l.chat),
         onPressed: () => Navigator.push(
           context,
           MaterialPageRoute<void>(

@@ -35,10 +35,12 @@ class TmdbService {
     return null;
   }
 
+  String _language = 'tr-TR';
+
   Future<Map<String, dynamic>> _get(String path, [Map<String, String>? query]) async {
     final uri = Uri.https(_base, '/3$path', {
       'api_key': _apiKey,
-      'language': 'tr-TR',
+      'language': _language,
       ...?query,
     });
     final res = await _client.get(uri);
@@ -49,8 +51,10 @@ class TmdbService {
   }
 
   /// Popüler filmler ve diziler; yalnızca bilinen bir platformda olanlar.
-  Future<List<MediaTitle>> fetchCatalog({int perType = 20}) async {
+  Future<List<MediaTitle>> fetchCatalog({int perType = 20, String language = 'tr-TR'}) async {
     if (!isConfigured) return const [];
+    if (language != _language) _genreCache.clear();
+    _language = language;
     final films = await _discover(TitleType.film, perType);
     final series = await _discover(TitleType.dizi, perType);
     return [...films, ...series];

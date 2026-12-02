@@ -2,6 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'l10n/l10n_helpers.dart';
 
 import 'screens/auth_gate.dart';
 import 'screens/home_shell.dart';
@@ -12,7 +15,19 @@ import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final state = AppState();
+
+  // Seçilen dil cihazda saklanır; seçilmediyse telefonun dili kullanılır.
+  SharedPreferences? prefs;
+  try {
+    prefs = await SharedPreferences.getInstance();
+  } catch (e) {
+    debugPrint('Ayarlar okunamadı: $e');
+  }
+  final savedLang = prefs?.getString('language');
+  final state = AppState(
+    locale: savedLang == null ? null : Locale(savedLang),
+    onLocaleChanged: (l) => l == null ? prefs?.remove('language') : prefs?.setString('language', l.languageCode),
+  );
 
   // Firebase ayarları verildiyse giriş ve bulut açılır, verilmediyse örnek veriyle çalışır.
   var firebaseReady = false;
@@ -27,7 +42,7 @@ Future<void> main() async {
 
   final tmdb = TmdbService();
   // TMDB anahtarı verildiyse gerçek katalog yüklenir, yoksa örnek veriyle çalışır.
-  if (tmdb.isConfigured) state.loadCatalog(tmdb.fetchCatalog);
+  if (tmdb.isConfigured) state.loadCatalog((lang) => tmdb.fetchCatalog(language: lang));
   runApp(IzleyelimApp(state: state, firebaseReady: firebaseReady));
 }
 
@@ -41,13 +56,24 @@ class IzleyelimApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppScope(
       state: state,
-      child: MaterialApp(
-        title: 'İzleyelim',
-        debugShowCheckedModeBanner: false,
-        theme: buildAppTheme(),
-        home: firebaseReady
-            ? AuthGate(auth: FirebaseAuth.instance, db: FirebaseFirestore.instance)
-            : const HomeShell(),
+      child: ListenableBuilder(
+        listenable: state,
+        builder: (context, _) => MaterialApp(
+          onGenerateTitle: (context) => context.l.appTitle,
+          debugShowCheckedModeBanner: false,
+          theme: buildAppTheme(),
+          locale: state.locale,
+          supportedLocales: supportedAppLocales,
+          localizationsDelegates: appLocalizationsDelegates,
+          // Telefonun dili desteklenmiyorsa İngilizce.
+          localeResolutionCallback: (device, supported) => supported.firstWhere(
+            (l) => l.languageCode == device?.languageCode,
+            orElse: () => const Locale('en'),
+          ),
+          home: firebaseReady
+              ? AuthGate(auth: FirebaseAuth.instance, db: FirebaseFirestore.instance)
+              : const HomeShell(),
+        ),
       ),
     );
   }

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n_helpers.dart';
+
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -28,6 +30,8 @@ class _MatchScreenState extends State<MatchScreen> {
     final matches = app.matchesFor(group);
 
     final text = Theme.of(context).textTheme;
+    final l = context.l;
+    final names = [for (final id in group.memberIds) personName(l, app, id)];
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
       child: Column(
@@ -37,22 +41,39 @@ class _MatchScreenState extends State<MatchScreen> {
             children: [
               Expanded(
                 child: PopupMenuButton<int>(
-                  tooltip: 'Grup seç',
+                  tooltip: l.chooseGroup,
                   initialValue: groupIndex,
                   onSelected: (i) => setState(() => _groupIndex = i),
                   color: AppColors.cardHigh,
                   itemBuilder: (_) => [
                     for (var i = 0; i < app.groups.length; i++)
-                      PopupMenuItem(value: i, child: Text(app.groups[i].name)),
+                      PopupMenuItem(
+                        value: i,
+                        child: Text(groupName(l, app.groups[i])),
+                      ),
                   ],
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('BU AKŞAM KİMLE?', style: text.labelSmall?.copyWith(color: AppColors.textMuted, letterSpacing: 1.6)),
+                      Text(
+                        l.watchingWithWho,
+                        style: text.labelSmall?.copyWith(
+                          color: AppColors.textMuted,
+                          letterSpacing: 1.6,
+                        ),
+                      ),
                       Row(
                         children: [
-                          Flexible(child: GradientText(group.name, style: text.headlineMedium)),
-                          const Icon(Icons.expand_more_rounded, color: AppColors.textMuted),
+                          Flexible(
+                            child: GradientText(
+                              groupName(l, group),
+                              style: text.headlineMedium,
+                            ),
+                          ),
+                          const Icon(
+                            Icons.expand_more_rounded,
+                            color: AppColors.textMuted,
+                          ),
                         ],
                       ),
                     ],
@@ -67,8 +88,11 @@ class _MatchScreenState extends State<MatchScreen> {
                 child: GlassPanel(
                   radius: 24,
                   child: IconButton(
-                    tooltip: 'Eşleşmeler',
-                    icon: const Icon(Icons.celebration_outlined, color: AppColors.text),
+                    tooltip: l.matches,
+                    icon: const Icon(
+                      Icons.celebration_outlined,
+                      color: AppColors.text,
+                    ),
                     onPressed: () => _showMatches(context, matches),
                   ),
                 ),
@@ -78,11 +102,11 @@ class _MatchScreenState extends State<MatchScreen> {
           const SizedBox(height: 10),
           Row(
             children: [
-              _Avatars(names: group.memberIds.map(app.nameOf).toList()),
+              _Avatars(names: names),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  group.memberIds.map(app.nameOf).join(', '),
+                  names.join(', '),
                   style: text.bodySmall,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -94,7 +118,11 @@ class _MatchScreenState extends State<MatchScreen> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final (value, label) in const [(null, 'Hepsi'), (TitleType.film, 'Film'), (TitleType.dizi, 'Dizi')]) ...[
+              for (final (value, label) in [
+                (null, l.all),
+                (TitleType.film, l.film),
+                (TitleType.dizi, l.series),
+              ]) ...[
                 _FilterPill(
                   label: label,
                   selected: _type == value,
@@ -110,9 +138,17 @@ class _MatchScreenState extends State<MatchScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.movie_filter_outlined, size: 48, color: AppColors.textMuted),
+                        const Icon(
+                          Icons.movie_filter_outlined,
+                          size: 48,
+                          color: AppColors.textMuted,
+                        ),
                         const SizedBox(height: 12),
-                        Text('Bu grup için oylanacak yapım kalmadı.', style: text.bodyMedium),
+                        Text(
+                          l.deckEmpty,
+                          style: text.bodyMedium,
+                          textAlign: TextAlign.center,
+                        ),
                       ],
                     ),
                   )
@@ -122,7 +158,7 @@ class _MatchScreenState extends State<MatchScreen> {
                     groupPlatforms: app.groupPlatforms(group),
                     onLike: () {
                       final t = deck.first;
-                      if (app.like(group, t)) _celebrate(context, t, group.memberIds.map(app.nameOf).toList());
+                      if (app.like(group, t)) _celebrate(context, t, names);
                     },
                     onPass: () => app.pass(group, deck.first),
                   ),
@@ -133,19 +169,24 @@ class _MatchScreenState extends State<MatchScreen> {
   }
 
   void _celebrate(BuildContext context, MediaTitle t, List<String> names) {
-    Navigator.of(context).push(PageRouteBuilder<void>(
-      opaque: false,
-      barrierColor: Colors.black54,
-      transitionDuration: const Duration(milliseconds: 350),
-      pageBuilder: (_, _, _) => _MatchOverlay(title: t, names: names),
-      transitionsBuilder: (_, anim, _, child) => FadeTransition(
-        opacity: anim,
-        child: ScaleTransition(
-          scale: Tween(begin: 0.9, end: 1.0).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutBack)),
-          child: child,
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        opaque: false,
+        barrierColor: Colors.black54,
+        transitionDuration: const Duration(milliseconds: 350),
+        pageBuilder: (_, _, _) => _MatchOverlay(title: t, names: names),
+        transitionsBuilder: (_, anim, _, child) => FadeTransition(
+          opacity: anim,
+          child: ScaleTransition(
+            scale: Tween(
+              begin: 0.9,
+              end: 1.0,
+            ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutBack)),
+            child: child,
+          ),
         ),
       ),
-    ));
+    );
   }
 
   void _showMatches(BuildContext context, List<MediaTitle> matches) {
@@ -155,18 +196,21 @@ class _MatchScreenState extends State<MatchScreen> {
         shrinkWrap: true,
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Eşleşmeler', style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            context.l.matches,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           if (matches.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('Henüz eşleşme yok.'),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(context.l.noMatchesYet),
             ),
           for (final t in matches)
             ListTile(
               leading: PosterBox(title: t, size: 32),
               title: Text(t.name),
               subtitle: Text(
-                '${t.type == TitleType.film ? 'Film' : 'Dizi'} · ${t.platforms.map((p) => p.label).join(', ')}',
+                '${t.type == TitleType.film ? context.l.film : context.l.series} · ${t.platforms.map((p) => p.label).join(', ')}',
               ),
             ),
         ],
@@ -195,11 +239,15 @@ class _SwipeCard extends StatefulWidget {
   State<_SwipeCard> createState() => _SwipeCardState();
 }
 
-class _SwipeCardState extends State<_SwipeCard> with SingleTickerProviderStateMixin {
-  late final AnimationController _anim = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 260),
-  )..addListener(() => setState(() => _offset = _tween?.evaluate(_anim) ?? _offset));
+class _SwipeCardState extends State<_SwipeCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _anim =
+      AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 260),
+      )..addListener(
+        () => setState(() => _offset = _tween?.evaluate(_anim) ?? _offset),
+      );
 
   Offset _offset = Offset.zero;
   Tween<Offset>? _tween;
@@ -250,16 +298,29 @@ class _SwipeCardState extends State<_SwipeCard> with SingleTickerProviderStateMi
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    _PosterCard(title: widget.title, groupPlatforms: widget.groupPlatforms),
+                    _PosterCard(
+                      title: widget.title,
+                      groupPlatforms: widget.groupPlatforms,
+                    ),
                     Positioned(
                       top: 28,
                       left: 24,
-                      child: _Stamp(label: 'İZLERİM', color: AppColors.primaryLight, angle: -0.25, opacity: t.clamp(0, 1)),
+                      child: _Stamp(
+                        label: context.l.stampLike,
+                        color: AppColors.primaryLight,
+                        angle: -0.25,
+                        opacity: t.clamp(0, 1),
+                      ),
                     ),
                     Positioned(
                       top: 28,
                       right: 24,
-                      child: _Stamp(label: 'GEÇ', color: AppColors.hot, angle: 0.25, opacity: (-t).clamp(0, 1)),
+                      child: _Stamp(
+                        label: context.l.stampPass,
+                        color: AppColors.hot,
+                        angle: 0.25,
+                        opacity: (-t).clamp(0, 1),
+                      ),
                     ),
                   ],
                 ),
@@ -271,10 +332,15 @@ class _SwipeCardState extends State<_SwipeCard> with SingleTickerProviderStateMi
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _RoundAction(label: 'Geç', icon: Icons.close_rounded, size: 60, onTap: () => _fly(false)),
+            _RoundAction(
+              label: context.l.pass,
+              icon: Icons.close_rounded,
+              size: 60,
+              onTap: () => _fly(false),
+            ),
             const SizedBox(width: 36),
             _RoundAction(
-              label: 'Beğen',
+              label: context.l.like,
               icon: Icons.favorite_rounded,
               size: 76,
               onTap: () => _fly(true),
@@ -289,7 +355,12 @@ class _SwipeCardState extends State<_SwipeCard> with SingleTickerProviderStateMi
 }
 
 class _Stamp extends StatelessWidget {
-  const _Stamp({required this.label, required this.color, required this.angle, required this.opacity});
+  const _Stamp({
+    required this.label,
+    required this.color,
+    required this.angle,
+    required this.opacity,
+  });
 
   final String label;
   final Color color;
@@ -298,30 +369,30 @@ class _Stamp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IgnorePointer(
-        child: Opacity(
-          opacity: opacity,
-          child: Transform.rotate(
-            angle: angle,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              decoration: BoxDecoration(
-                border: Border.all(color: color, width: 4),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'Bricolage',
-                  fontSize: 30,
-                  fontVariations: const [FontVariation('wght', 800)],
-                  letterSpacing: 1.5,
-                  color: color,
-                ),
-              ),
+    child: Opacity(
+      opacity: opacity,
+      child: Transform.rotate(
+        angle: angle,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          decoration: BoxDecoration(
+            border: Border.all(color: color, width: 4),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontFamily: 'Bricolage',
+              fontSize: 30,
+              fontVariations: const [FontVariation('wght', 800)],
+              letterSpacing: 1.5,
+              color: color,
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Tam boy afiş kartı: afiş arka planda, bilgiler alttaki karartmanın üstünde.
@@ -336,8 +407,8 @@ class _PosterCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final meta = [
       title.type == TitleType.film
-          ? 'Film'
-          : 'Dizi · ${title.seasons.length} sezon',
+          ? context.l.film
+          : context.l.seriesSeasons(title.seasons.length),
       '${title.year}',
       ...title.genres.take(2),
     ].join('  ·  ');
@@ -369,7 +440,9 @@ class _PosterCard extends StatelessWidget {
               top: 16,
               left: 16,
               child: _Tag(
-                label: title.type == TitleType.film ? 'FİLM' : 'DİZİ',
+                label: title.type == TitleType.film
+                    ? context.l.tagFilm
+                    : context.l.tagSeries,
                 color: title.type == TitleType.film
                     ? AppColors.primary
                     : AppColors.accent,
@@ -486,7 +559,11 @@ class _RoundAction extends StatelessWidget {
 }
 
 class _FilterPill extends StatelessWidget {
-  const _FilterPill({required this.label, required this.selected, required this.onTap});
+  const _FilterPill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
 
   final String label;
   final bool selected;
@@ -494,33 +571,41 @@ class _FilterPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        selected: selected,
-        button: true,
-        child: InkWell(
+    selected: selected,
+    button: true,
+    child: InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            constraints: const BoxConstraints(minHeight: 44),
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: selected ? AppColors.text : Colors.white.withValues(alpha: 0.06),
-              border: Border.all(color: selected ? AppColors.text : Colors.white.withValues(alpha: 0.12)),
-            ),
-            child: Text(
-              label,
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 14,
-                fontVariations: [FontVariation('wght', selected ? 700 : 500)],
-                color: selected ? AppColors.background : AppColors.textMuted,
-              ),
+          color: selected
+              ? AppColors.text
+              : Colors.white.withValues(alpha: 0.06),
+          border: Border.all(
+            color: selected
+                ? AppColors.text
+                : Colors.white.withValues(alpha: 0.12),
+          ),
+        ),
+        child: Center(
+          widthFactor: 1,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 14,
+              fontVariations: [FontVariation('wght', selected ? 700 : 500)],
+              color: selected ? AppColors.background : AppColors.textMuted,
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Üst üste binen yuvarlak baş harfler.
@@ -529,7 +614,12 @@ class _Avatars extends StatelessWidget {
 
   final List<String> names;
 
-  static const _colors = [AppColors.primary, AppColors.accent, AppColors.hot, AppColors.primaryLight];
+  static const _colors = [
+    AppColors.primary,
+    AppColors.accent,
+    AppColors.hot,
+    AppColors.primaryLight,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -587,12 +677,24 @@ class _MatchOverlay extends StatelessWidget {
             child: Column(
               children: [
                 const Spacer(),
-                Text('HERKES AYNI FİKİRDE', style: text.labelMedium?.copyWith(color: AppColors.accent, letterSpacing: 2)),
+                Text(
+                  context.l.everyoneAgrees,
+                  style: text.labelMedium?.copyWith(
+                    color: AppColors.accent,
+                    letterSpacing: 2,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 GradientText(
-                  'Eşleşme!',
+                  context.l.itsAMatch,
                   style: text.displaySmall?.copyWith(fontSize: 56),
-                  gradient: const LinearGradient(colors: [AppColors.cream, AppColors.gold, AppColors.primaryLight]),
+                  gradient: const LinearGradient(
+                    colors: [
+                      AppColors.cream,
+                      AppColors.gold,
+                      AppColors.primaryLight,
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 28),
                 SizedBox(
@@ -612,9 +714,17 @@ class _MatchOverlay extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
-                Text(title.name, style: text.headlineSmall, textAlign: TextAlign.center),
+                Text(
+                  title.name,
+                  style: text.headlineSmall,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 6),
-                Text('${names.join(', ')} izlemek istiyor', style: text.bodyMedium?.copyWith(color: AppColors.textMuted)),
+                Text(
+                  context.l.wantToWatch(names.join(', ')),
+                  textAlign: TextAlign.center,
+                  style: text.bodyMedium?.copyWith(color: AppColors.textMuted),
+                ),
                 const Spacer(),
                 SizedBox(
                   width: double.infinity,
@@ -630,7 +740,7 @@ class _MatchOverlay extends StatelessWidget {
                         foregroundColor: AppColors.onPrimary,
                         minimumSize: const Size.fromHeight(56),
                       ),
-                      child: const Text('Hadi izleyelim'),
+                      child: Text(context.l.letsWatch),
                     ),
                   ),
                 ),
