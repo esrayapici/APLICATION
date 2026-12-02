@@ -11,7 +11,7 @@ void main() {
     await tester.pumpWidget(IzleyelimApp(state: AppState()));
     expect(find.text('Cuma Akşamı'), findsOneWidget);
 
-    await tester.tap(find.text('Dizilerim'));
+    await tester.tap(find.byTooltip('Dizilerim'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Karanlık Orman'));
     await tester.pumpAndSettle();

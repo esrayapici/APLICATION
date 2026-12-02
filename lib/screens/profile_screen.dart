@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
 import '../state/app_state.dart';
+import 'fx.dart';
 
 /// Abonelikler: eşleştirme yalnızca gruptaki aboneliklerde olan yapımları gösterir.
 class ProfileScreen extends StatelessWidget {
@@ -18,7 +19,7 @@ class ProfileScreen extends StatelessWidget {
           const _AccountCard(),
           const SizedBox(height: 24),
         ],
-        Text('Aboneliklerim', style: Theme.of(context).textTheme.titleLarge),
+        GradientText('Aboneliklerim', style: Theme.of(context).textTheme.headlineMedium),
         const Text('Grup önerileri, gruptaki aboneliklere göre filtrelenir.'),
         const SizedBox(height: 8),
         for (final p in Platform.values)

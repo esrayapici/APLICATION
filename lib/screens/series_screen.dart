@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../logic/spoiler.dart';
 import '../state/app_state.dart';
 import 'series_detail_screen.dart';
+import 'fx.dart';
 import 'widgets.dart';
 
 /// Takip edilen diziler ve ilerleme.
@@ -13,9 +14,9 @@ class SeriesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
       children: [
-        Text('Dizilerim', style: Theme.of(context).textTheme.titleLarge),
+        GradientText('Dizilerim', style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 8),
         for (final t in app.mySeries)
           Card(
@@ -28,7 +29,7 @@ class SeriesScreen extends StatelessWidget {
                   Text('${app.progressOf('me', t.id).label} · '
                       '${app.friendsWatching(t).length} arkadaş izliyor'),
                   const SizedBox(height: 4),
-                  LinearProgressIndicator(
+                  GradientProgress(
                     value: SpoilerGuard.watchedCount(t, app.progressOf('me', t.id)) / t.totalEpisodes,
                   ),
                 ],

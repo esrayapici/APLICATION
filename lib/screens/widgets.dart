@@ -38,8 +38,8 @@ class PosterBox extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            HSLColor.fromAHSL(1, hue, .7, .5).toColor(),
-            HSLColor.fromAHSL(1, (hue + 35) % 360, .6, .22).toColor(),
+            HSLColor.fromAHSL(1, hue, .45, .42).toColor(),
+            HSLColor.fromAHSL(1, (hue + 15) % 360, .5, .16).toColor(),
           ],
         ),
       ),
@@ -97,8 +97,8 @@ class PlatformChips extends StatelessWidget {
   }
 }
 
-/// Afiş yoksa paletle uyumlu (turkuaz-mor-pembe arası) bir renk tonu.
-double _hueFor(MediaTitle t) => 175 + (t.id.hashCode.abs() % 150).toDouble();
+/// Afiş yoksa paletle uyumlu (zümrüt ya da altın) bir renk tonu.
+double _hueFor(MediaTitle t) => const [165.0, 40.0, 155.0, 32.0, 172.0][t.id.hashCode.abs() % 5];
 
 /// Alanı tamamen dolduran afiş (kaydırma kartı için).
 class PosterFill extends StatelessWidget {
@@ -116,8 +116,8 @@ class PosterFill extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            HSLColor.fromAHSL(1, hue, .75, .45).toColor(),
-            HSLColor.fromAHSL(1, (hue + 40) % 360, .65, .18).toColor(),
+            HSLColor.fromAHSL(1, hue, .5, .40).toColor(),
+            HSLColor.fromAHSL(1, (hue + 15) % 360, .55, .12).toColor(),
           ],
         ),
       ),

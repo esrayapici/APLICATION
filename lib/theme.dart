@@ -1,40 +1,44 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Uygulama renkleri: "Neon Gece" paleti.
-/// Renk değişikliği için yalnızca bu dosyayı düzenlemek yeterli.
+/// Uygulama renkleri: "Zümrüt ve Altın" paleti (ESRAA'nın seçtiği 4 renk):
+///   #123F36 koyu zümrüt, #2A6B5C orman yeşili, #C49A45 altın, #E8DCC4 krem.
+/// Diğer tonlar bu dört renkten türetildi. Renk değişikliği için yalnızca bu dosya yeterli.
 class AppColors {
   const AppColors._();
 
-  static const background = Color(0xFF0B0716); // gece moru
-  static const card = Color(0xFF1A1230);
-  static const cardHigh = Color(0xFF221838);
-  static const line = Color(0xFF35285A);
-  static const lineStrong = Color(0xFF463670);
-  static const primary = Color(0xFFB45CFF); // neon mor
-  static const primaryLight = Color(0xFFD3A1FF);
-  static const primaryContainer = Color(0xFF2C1A4A);
-  static const onPrimary = Color(0xFF0B0716);
-  static const onAccent = Color(0xFF032B27);
-  static const accent = Color(0xFF2EE6D6); // neon turkuaz
-  static const hot = Color(0xFFFF4FD8); // eşleşme pembesi
-  static const text = Color(0xFFF6F2FF);
-  static const textMuted = Color(0xFFA99BC9);
+  // Seçilen palet
+  static const emerald = Color(0xFF123F36);
+  static const forest = Color(0xFF2A6B5C);
+  static const gold = Color(0xFFC49A45);
+  static const cream = Color(0xFFE8DCC4);
 
-  /// İmza geçiş: mor -> turkuaz (beğen düğmesi, ilerleme, vurgular).
+  // Roller
+  static const background = Color(0xFF0A241F); // zümrütün en koyusu
+  static const card = Color(0xFF0F3029);
+  static const cardHigh = emerald;
+  static const line = Color(0xFF1D4E43);
+  static const lineStrong = forest;
+  static const primary = gold;
+  static const primaryLight = Color(0xFFDDBB72);
+  static const primaryContainer = Color(0xFF3A3019);
+  static const onPrimary = Color(0xFF0A241F);
+  static const accent = Color(0xFF7CC4AE); // orman yeşilinin parlak tonu (yazı ve ikon için)
+  static const onAccent = Color(0xFF0A241F);
+  static const hot = cream;
+  static const text = Color(0xFFF3ECDD);
+  static const textMuted = Color(0xFFA9B8AE);
+
+  /// İmza geçiş: altın -> krem (beğen düğmesi, seçili menü, ilerleme).
   static const signature = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [primary, accent],
+    colors: [gold, cream],
   );
 
-  /// Mor ışıltı gölgesi.
-  static List<BoxShadow> glow([Color color = primary]) => [
-    BoxShadow(
-      color: color.withValues(alpha: 0.45),
-      blurRadius: 24,
-      spreadRadius: -4,
-    ),
-  ];
+  /// Altın ışıltı gölgesi.
+  static List<BoxShadow> glow([Color color = gold]) => [
+        BoxShadow(color: color.withValues(alpha: 0.40), blurRadius: 24, spreadRadius: -4),
+      ];
 }
 
 /// Değişken yazı tipinde kalınlık.
@@ -84,8 +88,8 @@ ThemeData buildAppTheme() {
         onPrimaryContainer: AppColors.text,
         secondary: AppColors.accent,
         onSecondary: AppColors.onAccent,
-        secondaryContainer: const Color(0xFF0F3A44),
-        onSecondaryContainer: AppColors.accent,
+        secondaryContainer: AppColors.forest,
+        onSecondaryContainer: AppColors.cream,
         tertiary: AppColors.hot,
         surface: AppColors.background,
         onSurface: AppColors.text,
