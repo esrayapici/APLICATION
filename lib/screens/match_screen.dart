@@ -90,7 +90,9 @@ class _MatchScreenState extends State<MatchScreen> {
             ],
           ),
           const SizedBox(height: 14),
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
               for (final (value, label) in const [(null, 'Hepsi'), (TitleType.film, 'Film'), (TitleType.dizi, 'Dizi')]) ...[
                 _FilterPill(
@@ -98,7 +100,6 @@ class _MatchScreenState extends State<MatchScreen> {
                   selected: _type == value,
                   onTap: () => setState(() => _type = value),
                 ),
-                const SizedBox(width: 8),
               ],
             ],
           ),

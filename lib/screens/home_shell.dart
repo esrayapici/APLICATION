@@ -107,13 +107,18 @@ class _NavItem extends StatelessWidget {
                 ),
                 if (selected) ...[
                   const SizedBox(width: 6),
-                  Text(
-                    label,
-                    style: const TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 13,
-                      fontVariations: [FontVariation('wght', 700)],
-                      color: AppColors.onPrimary,
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.fade,
+                      style: const TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 13,
+                        fontVariations: [FontVariation('wght', 700)],
+                        color: AppColors.onPrimary,
+                      ),
                     ),
                   ),
                 ],
