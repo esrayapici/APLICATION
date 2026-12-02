@@ -36,6 +36,9 @@ String personName(L10n l, AppState app, String id) => id == 'me' ? l.you : app.n
 String groupName(L10n l, Group g) => switch (g.id) {
       'solo' => l.groupOnlyMe,
       'all' => l.groupAllFriends,
+      // Örnek gruplar da dile göre çevrilir.
+      'g1' => l.groupFridayNight,
+      'g2' => l.groupWithLove,
       _ => g.name,
     };
 

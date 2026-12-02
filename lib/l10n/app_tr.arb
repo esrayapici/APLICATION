@@ -86,5 +86,7 @@
   "authWrongCredentials": "E-posta ya da şifre hatalı.",
   "authNoNetwork": "İnternet bağlantısı yok.",
   "authTooMany": "Çok fazla deneme yapıldı. Biraz sonra tekrar dene.",
-  "send": "Gönder"
+  "send": "Gönder",
+  "groupFridayNight": "Cuma Akşamı",
+  "groupWithLove": "Sevgilimle"
 }

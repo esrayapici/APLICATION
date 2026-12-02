@@ -14,16 +14,17 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  for (final (code, matchTab, seriesTab, emptyHint) in [
-    ('tr', 'Eşleş', 'Dizilerim', 'BU AKŞAM KİMLE?'),
-    ('ro', 'Potrivire', 'Serialele mele', 'CU CINE PRIVIM DIN SEARĂ?'),
-    ('en', 'Match', 'My series', "WHO'S WATCHING TONIGHT?"),
+  for (final (code, matchTab, seriesTab, emptyHint, group) in [
+    ('tr', 'Eşleş', 'Dizilerim', 'BU AKŞAM KİMLE?', 'Cuma Akşamı'),
+    ('ro', 'Potrivire', 'Serialele mele', 'CU CINE PRIVIM DIN SEARĂ?', 'Vineri seara'),
+    ('en', 'Match', 'My series', "WHO'S WATCHING TONIGHT?", 'Friday Night'),
   ]) {
     testWidgets('uygulama $code dilinde açılır', (tester) async {
       await pumpApp(tester, AppState(locale: Locale(code)));
       expect(find.text(emptyHint), findsOneWidget);
       expect(find.byTooltip(matchTab), findsOneWidget);
       expect(find.byTooltip(seriesTab), findsOneWidget);
+      expect(find.text(group), findsOneWidget);
     });
   }
 

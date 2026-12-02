@@ -316,4 +316,10 @@ class L10nRo extends L10n {
 
   @override
   String get send => 'Trimite';
+
+  @override
+  String get groupFridayNight => 'Vineri seara';
+
+  @override
+  String get groupWithLove => 'Cu iubirea mea';
 }

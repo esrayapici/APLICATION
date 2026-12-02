@@ -304,4 +304,10 @@ class L10nTr extends L10n {
 
   @override
   String get send => 'Gönder';
+
+  @override
+  String get groupFridayNight => 'Cuma Akşamı';
+
+  @override
+  String get groupWithLove => 'Sevgilimle';
 }

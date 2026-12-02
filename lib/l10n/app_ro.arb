@@ -86,5 +86,7 @@
   "authWrongCredentials": "E-mail sau parolă greșită.",
   "authNoNetwork": "Nu există conexiune la internet.",
   "authTooMany": "Prea multe încercări. Încearcă din nou puțin mai târziu.",
-  "send": "Trimite"
+  "send": "Trimite",
+  "groupFridayNight": "Vineri seara",
+  "groupWithLove": "Cu iubirea mea"
 }

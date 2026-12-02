@@ -620,6 +620,18 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Send'**
   String get send;
+
+  /// No description provided for @groupFridayNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday Night'**
+  String get groupFridayNight;
+
+  /// No description provided for @groupWithLove.
+  ///
+  /// In en, this message translates to:
+  /// **'With My Love'**
+  String get groupWithLove;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -311,4 +311,10 @@ class L10nEn extends L10n {
 
   @override
   String get send => 'Send';
+
+  @override
+  String get groupFridayNight => 'Friday Night';
+
+  @override
+  String get groupWithLove => 'With My Love';
 }
