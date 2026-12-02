@@ -614,6 +614,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Too many attempts. Try again a bit later.'**
   String get authTooMany;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

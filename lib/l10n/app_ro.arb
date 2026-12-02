@@ -85,5 +85,6 @@
   "authWeakPassword": "Parola trebuie să aibă cel puțin 6 caractere.",
   "authWrongCredentials": "E-mail sau parolă greșită.",
   "authNoNetwork": "Nu există conexiune la internet.",
-  "authTooMany": "Prea multe încercări. Încearcă din nou puțin mai târziu."
+  "authTooMany": "Prea multe încercări. Încearcă din nou puțin mai târziu.",
+  "send": "Trimite"
 }

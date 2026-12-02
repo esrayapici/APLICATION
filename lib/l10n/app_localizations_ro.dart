@@ -313,4 +313,7 @@ class L10nRo extends L10n {
   @override
   String get authTooMany =>
       'Prea multe încercări. Încearcă din nou puțin mai târziu.';
+
+  @override
+  String get send => 'Trimite';
 }

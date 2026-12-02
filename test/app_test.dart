@@ -18,7 +18,7 @@ void main() {
 
     // Ayşe S2B3'te, ben S1B5'teyim: Ayşe'nin bölümü gizli.
     expect(find.text('Senden önde'), findsOneWidget);
-    await tester.tap(find.text('Sohbet').first);
+    await tester.tap(find.byTooltip('Sohbet').first);
     await tester.pumpAndSettle();
 
     expect(find.text('Bu bölümün sonu çok iyiydi!'), findsOneWidget);

@@ -301,4 +301,7 @@ class L10nTr extends L10n {
   @override
   String get authTooMany =>
       'Çok fazla deneme yapıldı. Biraz sonra tekrar dene.';
+
+  @override
+  String get send => 'Gönder';
 }

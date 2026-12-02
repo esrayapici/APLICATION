@@ -168,5 +168,6 @@
   "authWeakPassword": "Password must be at least 6 characters.",
   "authWrongCredentials": "Wrong email or password.",
   "authNoNetwork": "No internet connection.",
-  "authTooMany": "Too many attempts. Try again a bit later."
+  "authTooMany": "Too many attempts. Try again a bit later.",
+  "send": "Send"
 }

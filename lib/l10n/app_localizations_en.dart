@@ -308,4 +308,7 @@ class L10nEn extends L10n {
 
   @override
   String get authTooMany => 'Too many attempts. Try again a bit later.';
+
+  @override
+  String get send => 'Send';
 }
