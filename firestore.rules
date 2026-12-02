@@ -35,6 +35,12 @@ service cloud.firestore {
         allow delete: if isMe(uid);
       }
 
+      match /likes/{titleId} {
+        allow read: if isMe(uid) || (signedIn() && areFriends(uid, request.auth.uid));
+        allow write: if isMe(uid) && request.resource.data.keys().hasOnly(['at']);
+        allow delete: if isMe(uid);
+      }
+
       match /progress/{titleId} {
         allow read: if isMe(uid) || (signedIn() && areFriends(uid, request.auth.uid));
         allow write: if isMe(uid)

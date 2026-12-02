@@ -65,6 +65,15 @@ void main() {
     expect(app.friends.map((f) => f.name), ['Ayşe']);
     expect(app.progressOf('ayseUid', t), const EpisodeRef(2, 3));
     expect(app.groups.first.memberIds, ['me', 'ayseUid']);
+
+    // Ayşe beğendi, ben de beğenince ikimizde de eşleşme olur.
+    await ayse.setLike('movie-9');
+    await pumpEventQueue();
+    final group = app.groups.first;
+    final title = MediaTitle(id: 'movie-9', name: 'X', type: TitleType.film, year: 2020, genres: const [], platforms: const {});
+    expect(app.like(group, title), isTrue);
+    await pumpEventQueue();
+    expect((await ali.likes('aliUid').first), contains('movie-9'));
     await app.disconnect();
   });
 }

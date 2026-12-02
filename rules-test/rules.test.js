@@ -81,6 +81,13 @@ test('başkasının ilerlemesini değiştiremem, arkadaş olmayan göremez', asy
   await assertFails(getDoc(doc(as(C), 'users', B, 'progress', T)));
 });
 
+test('beğenilerimi arkadaşlarım görür, başkası göremez ve yazamaz', async () => {
+  await assertSucceeds(setDoc(doc(as(A), 'users', A, 'likes', 'movie-1'), { at: serverTimestamp() }));
+  await assertSucceeds(getDoc(doc(as(B), 'users', A, 'likes', 'movie-1')));
+  await assertFails(getDoc(doc(as(C), 'users', A, 'likes', 'movie-1')));
+  await assertFails(setDoc(doc(as(B), 'users', A, 'likes', 'movie-2'), { at: serverTimestamp() }));
+});
+
 test('arkadaş ekleme yalnızca geçerli kodla olur', async () => {
   await assertFails(setDoc(doc(as(C), 'users', C, 'friends', A), { since: 1, code: 'BBBBBB' }));
   await assertFails(setDoc(doc(as(C), 'users', A, 'friends', C), { since: 1 }));

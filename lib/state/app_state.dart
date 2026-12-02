@@ -127,6 +127,10 @@ class AppState extends ChangeNotifier {
       _progress[data.me] = {...m};
       notifyListeners();
     }));
+    _subs.add(social.likes(social.uid).listen((ids) {
+      _likes[data.me] = {...ids};
+      notifyListeners();
+    }));
     _subs.add(social.friends().listen((list) {
       _friends = list;
       for (final f in list) {
@@ -134,6 +138,13 @@ class AppState extends ChangeNotifier {
           f.id,
           () => social.progress(f.id).listen((m) {
             _progress[f.id] = {...m};
+            notifyListeners();
+          }),
+        );
+        _friendProgressSubs.putIfAbsent(
+          'likes:${f.id}',
+          () => social.likes(f.id).listen((ids) {
+            _likes[f.id] = {...ids};
             notifyListeners();
           }),
         );
@@ -214,6 +225,7 @@ class AppState extends ChangeNotifier {
   /// Beğeniyi kaydeder; herkes beğendiyse true döner (eşleşme).
   bool like(Group g, MediaTitle t) {
     _likes[data.me]!.add(t.id);
+    _social?.setLike(t.id);
     notifyListeners();
     return Matcher.isMatch(t.id, g.memberIds, _likes);
   }

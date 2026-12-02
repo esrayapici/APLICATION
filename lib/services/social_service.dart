@@ -10,6 +10,7 @@ import '../models/models.dart';
 ///   users/{uid}                     {name, friendCode, platforms[]}
 ///   users/{uid}/friends/{friendUid} {since}
 ///   users/{uid}/progress/{titleId}  {season, episode, epIndex}
+///   users/{uid}/likes/{titleId}     {at}  (eşleştirme oyları; arkadaşlar görebilir)
 ///   friendCodes/{code}              {uid}
 ///   chats/{a_b__titleId}/messages   {authorId, titleId, season, episode, epIndex, text, sentAt}
 ///
@@ -138,6 +139,18 @@ class SocialService {
         'episode': ep.episode,
         'epIndex': epIndex(ep),
       });
+
+  // ---------- Beğeniler (grup eşleşmesi) ----------
+
+  /// Bir kişinin beğendiği yapımlar. Arkadaşlarım da okuyabilir, böylece
+  /// gruptaki herkes aynı yapımı beğenince eşleşme her telefonda görünür.
+  Stream<Set<String>> likes(String personUid) =>
+      _db.collection('users').doc(personUid).collection('likes').snapshots().map(
+            (s) => {for (final d in s.docs) d.id},
+          );
+
+  Future<void> setLike(String titleId) =>
+      _me.collection('likes').doc(titleId).set({'at': FieldValue.serverTimestamp()});
 
   // ---------- Sohbet ----------
 
