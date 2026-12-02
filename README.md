@@ -28,6 +28,14 @@ flutter test
 `config/secrets.example.json` dosyasını `config/secrets.json` adıyla kopyala ve anahtarını yaz.
 `config/secrets.json` `.gitignore` içinde, GitHub'a gönderilmez.
 
+## Telefona kurulacak APK
+
+Her gönderimde GitHub Actions testleri çalıştırır ve bir APK derler.
+Actions sekmesinde son çalışmayı açın, en alttaki **izleyelim-apk** dosyasını indirin,
+zip'ten çıkan `app-release.apk` dosyasını telefona atıp kurun.
+Gerçek afişler ve katalog için repo ayarlarında `TMDB_API_KEY` sırrı tanımlı olmalı
+(Settings > Secrets and variables > Actions). Firebase için `FIREBASE_*` sırları da eklenebilir.
+
 ## Firebase kurulumu (bir kez)
 1. https://console.firebase.google.com adresinde yeni proje oluştur.
 2. **Authentication** > Sign-in method > **Email/Password** aç.
