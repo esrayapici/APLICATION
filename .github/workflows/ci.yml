@@ -7,6 +7,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Aynı dal için eski çalışma varsa iptal edilir, böylece iki derleme birbirini beklemez.
+concurrency:
+  group: ci-${{ github.event.pull_request.head.ref || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   app:
     name: Uygulama (test + APK)
@@ -28,7 +33,8 @@ jobs:
 
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test
+      # GitHub raporlayıcısı başarısız testi PR'da not olarak gösterir.
+      - run: flutter test --reporter github
 
       # Anahtarlar depoda değil, GitHub "Secrets" bölümünde durur. Yoksa uygulama örnek veriyle çalışır.
       - name: Gizli ayar dosyasını oluştur
