@@ -140,6 +140,8 @@ class SocialService {
         'epIndex': epIndex(ep),
       });
 
+  Future<void> removeProgress(String titleId) => _me.collection('progress').doc(titleId).delete();
+
   // ---------- Beğeniler (grup eşleşmesi) ----------
 
   /// Bir kişinin beğendiği yapımlar. Arkadaşlarım da okuyabilir, böylece

@@ -322,4 +322,38 @@ class L10nRo extends L10n {
 
   @override
   String get groupWithLove => 'Cu iubirea mea';
+
+  @override
+  String get addWatching => 'Adaugă ce urmăresc acum';
+
+  @override
+  String get searchTitleHint => 'Numele filmului sau serialului';
+
+  @override
+  String get noResults => 'Niciun rezultat';
+
+  @override
+  String get searchStartHint =>
+      'Scrie numele filmului sau serialului pe care îl urmărești și adaugă-l în listă.';
+
+  @override
+  String addedToList(String name) {
+    return '$name a fost adăugat în listă';
+  }
+
+  @override
+  String get onMyList => 'În listă';
+
+  @override
+  String get watchingFilms => 'Filme pe care le urmăresc';
+
+  @override
+  String get finishedIt => 'L-am terminat';
+
+  @override
+  String get searchError => 'Căutarea a eșuat, verifică conexiunea.';
+
+  @override
+  String get myListEmpty =>
+      'Lista ta e goală. Adaugă un film sau un serial pe care îl urmărești.';
 }

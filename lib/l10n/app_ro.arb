@@ -88,5 +88,15 @@
   "authTooMany": "Prea multe încercări. Încearcă din nou puțin mai târziu.",
   "send": "Trimite",
   "groupFridayNight": "Vineri seara",
-  "groupWithLove": "Cu iubirea mea"
+  "groupWithLove": "Cu iubirea mea",
+  "addWatching": "Adaugă ce urmăresc acum",
+  "searchTitleHint": "Numele filmului sau serialului",
+  "noResults": "Niciun rezultat",
+  "searchStartHint": "Scrie numele filmului sau serialului pe care îl urmărești și adaugă-l în listă.",
+  "addedToList": "{name} a fost adăugat în listă",
+  "onMyList": "În listă",
+  "watchingFilms": "Filme pe care le urmăresc",
+  "finishedIt": "L-am terminat",
+  "searchError": "Căutarea a eșuat, verifică conexiunea.",
+  "myListEmpty": "Lista ta e goală. Adaugă un film sau un serial pe care îl urmărești."
 }

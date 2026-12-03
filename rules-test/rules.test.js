@@ -5,7 +5,7 @@ import {
   initializeTestEnvironment, assertSucceeds, assertFails,
 } from '@firebase/rules-unit-testing';
 import {
-  doc, setDoc, getDoc, getDocs, addDoc, collection, query, where, orderBy, serverTimestamp,
+  doc, setDoc, getDoc, deleteDoc, getDocs, addDoc, collection, query, where, orderBy, serverTimestamp,
 } from 'firebase/firestore';
 
 let env;
@@ -79,6 +79,9 @@ test('başkasının ilerlemesini değiştiremem, arkadaş olmayan göremez', asy
   await assertFails(setDoc(doc(as(A), 'users', B, 'progress', T), { season: 1, episode: 1, epIndex: 1001 }));
   await assertSucceeds(getDoc(doc(as(A), 'users', B, 'progress', T)));
   await assertFails(getDoc(doc(as(C), 'users', B, 'progress', T)));
+  // Listemden çıkarabilirim, başkasınınkini silemem.
+  await assertFails(deleteDoc(doc(as(A), 'users', B, 'progress', T)));
+  await assertSucceeds(deleteDoc(doc(as(A), 'users', A, 'progress', T)));
 });
 
 test('beğenilerimi arkadaşlarım görür, başkası göremez ve yazamaz', async () => {

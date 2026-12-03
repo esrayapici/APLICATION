@@ -44,6 +44,34 @@ class MediaTitle {
   final String? posterUrl;
 
   int get totalEpisodes => seasons.fold(0, (a, b) => a + b);
+
+  /// Kullanıcının aramayla eklediği yapımları cihazda saklamak için.
+  Map<String, Object?> toJson() => {
+        'id': id,
+        'name': name,
+        'type': type.name,
+        'year': year,
+        'genres': genres,
+        'platforms': [for (final p in platforms) p.name],
+        'overview': overview,
+        'seasons': seasons,
+        'posterUrl': posterUrl,
+      };
+
+  static MediaTitle fromJson(Map<String, Object?> j) => MediaTitle(
+        id: j['id']! as String,
+        name: j['name']! as String,
+        type: TitleType.values.byName(j['type']! as String),
+        year: (j['year'] as int?) ?? 0,
+        genres: [...(j['genres'] as List? ?? const []).cast<String>()],
+        platforms: {
+          for (final p in (j['platforms'] as List? ?? const []).cast<String>())
+            ...Platform.values.where((x) => x.name == p),
+        },
+        overview: (j['overview'] as String?) ?? '',
+        seasons: [...(j['seasons'] as List? ?? const []).cast<int>()],
+        posterUrl: j['posterUrl'] as String?,
+      );
 }
 
 /// Bir dizide belirli bir bölüm. Karşılaştırılabilir (S1B3 < S2B1).

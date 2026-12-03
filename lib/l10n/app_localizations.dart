@@ -632,6 +632,66 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'With My Love'**
   String get groupWithLove;
+
+  /// No description provided for @addWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what I\'m watching'**
+  String get addWatching;
+
+  /// No description provided for @searchTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Film or series name'**
+  String get searchTitleHint;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get noResults;
+
+  /// No description provided for @searchStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the name of what you\'re watching and add it to your list.'**
+  String get searchStartHint;
+
+  /// No description provided for @addedToList.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added to your list'**
+  String addedToList(String name);
+
+  /// No description provided for @onMyList.
+  ///
+  /// In en, this message translates to:
+  /// **'On your list'**
+  String get onMyList;
+
+  /// No description provided for @watchingFilms.
+  ///
+  /// In en, this message translates to:
+  /// **'Films I\'m watching'**
+  String get watchingFilms;
+
+  /// No description provided for @finishedIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I finished it'**
+  String get finishedIt;
+
+  /// No description provided for @searchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Search failed, check your connection.'**
+  String get searchError;
+
+  /// No description provided for @myListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your list is empty. Add a film or series you\'re watching.'**
+  String get myListEmpty;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

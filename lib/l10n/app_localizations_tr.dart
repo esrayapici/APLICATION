@@ -310,4 +310,37 @@ class L10nTr extends L10n {
 
   @override
   String get groupWithLove => 'Sevgilimle';
+
+  @override
+  String get addWatching => 'Şu an izlediğimi ekle';
+
+  @override
+  String get searchTitleHint => 'Film ya da dizi adı';
+
+  @override
+  String get noResults => 'Sonuç bulunamadı';
+
+  @override
+  String get searchStartHint =>
+      'İzlediğin film ya da dizinin adını yaz, listene ekle.';
+
+  @override
+  String addedToList(String name) {
+    return '$name listene eklendi';
+  }
+
+  @override
+  String get onMyList => 'Listende';
+
+  @override
+  String get watchingFilms => 'İzlediğim filmler';
+
+  @override
+  String get finishedIt => 'Bitirdim';
+
+  @override
+  String get searchError => 'Arama yapılamadı, internetini kontrol et.';
+
+  @override
+  String get myListEmpty => 'Listen boş. İzlediğin bir film ya da diziyi ekle.';
 }

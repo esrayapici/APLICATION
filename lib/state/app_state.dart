@@ -72,7 +72,10 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     try {
       final list = await source(catalogLanguage);
-      if (list.isNotEmpty) _catalog = list;
+      if (list.isNotEmpty) {
+        final ids = {for (final t in list) t.id};
+        _catalog = [...list, ..._custom.where((t) => !ids.contains(t.id))];
+      }
     } catch (e) {
       debugPrint('Katalog yüklenemedi, örnek veri kullanılıyor: $e');
     } finally {
@@ -252,6 +255,66 @@ class AppState extends ChangeNotifier {
   List<MediaTitle> get otherSeries => _catalog
       .where((t) => t.type == TitleType.dizi && !_progress[data.me]!.containsKey(t.id))
       .toList();
+
+  /// Şu an izlediğim filmler.
+  List<MediaTitle> get myFilms => _catalog
+      .where((t) => t.type == TitleType.film && _progress[data.me]!.containsKey(t.id))
+      .toList();
+
+  // ---------- Aramayla eklenenler ----------
+
+  final List<MediaTitle> _custom = [];
+
+  /// Aramayla eklediğim yapımlar değişince çağrılır (cihazda saklamak için).
+  void Function(List<MediaTitle> custom)? onCustomTitlesChanged;
+
+  /// Önceden kaydedilmiş, aramayla eklenmiş yapımları geri yükler.
+  void restoreCustomTitles(List<MediaTitle> titles) {
+    for (final t in titles) {
+      if (_catalog.any((c) => c.id == t.id)) continue;
+      _custom.add(t);
+      _catalog = [..._catalog, t];
+    }
+    notifyListeners();
+  }
+
+  /// Arama: [searchSource] (TMDB) varsa oradan, yoksa katalogdan.
+  Future<List<MediaTitle>> Function(String query, String language)? searchSource;
+  Future<MediaTitle> Function(MediaTitle t)? completeSource;
+
+  Future<List<MediaTitle>> search(String query) async {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return const [];
+    final local = _catalog.where((t) => t.name.toLowerCase().contains(q)).toList();
+    final source = searchSource;
+    if (source == null) return local;
+    final remote = await source(query, catalogLanguage);
+    final ids = {for (final t in local) t.id};
+    return [...local, ...remote.where((t) => !ids.contains(t.id))];
+  }
+
+  bool isOnMyList(String titleId) => _progress[data.me]!.containsKey(titleId);
+
+  /// Şu an izlediğim bir film ya da diziyi listeme ekler.
+  Future<MediaTitle> addWatching(MediaTitle t) async {
+    var full = _catalog.where((c) => c.id == t.id).firstOrNull;
+    if (full == null) {
+      full = completeSource == null ? t : await completeSource!(t);
+      _custom.add(full);
+      _catalog = [..._catalog, full];
+      onCustomTitlesChanged?.call(List.unmodifiable(_custom));
+    }
+    if (!isOnMyList(full.id)) setProgress(full, EpisodeRef.none);
+    notifyListeners();
+    return full;
+  }
+
+  /// Listemden çıkarır (film bitti ya da diziyi bıraktım).
+  void removeFromMyList(MediaTitle t) {
+    _progress[data.me]!.remove(t.id);
+    _social?.removeProgress(t.id);
+    notifyListeners();
+  }
 
   void followSeries(MediaTitle t) {
     if (_progress[data.me]!.containsKey(t.id)) return;

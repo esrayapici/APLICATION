@@ -3,6 +3,7 @@ import 'package:izleyelim/data/mock_data.dart' as data;
 import 'package:izleyelim/logic/matching.dart';
 import 'package:izleyelim/logic/spoiler.dart';
 import 'package:izleyelim/models/models.dart';
+import 'package:izleyelim/state/app_state.dart';
 
 void main() {
   final series = data.titles.firstWhere((t) => t.id == 'd1'); // [8, 8, 6]
@@ -46,5 +47,41 @@ void main() {
       final list = Matcher.watchable(data.titles, {Platform.mubi});
       expect(list.map((t) => t.id), ['f2']);
     });
+  });
+
+  test('aramayla izlediğim film ve diziyi listeme eklerim, kaydedilir ve çıkarırım', () async {
+    final app = AppState();
+    List<MediaTitle>? saved;
+    app.onCustomTitlesChanged = (l) => saved = l;
+    const film = MediaTitle(id: 'movie-77', name: 'Yeni Film', type: TitleType.film, year: 2024, genres: [], platforms: {});
+    const dizi = MediaTitle(id: 'tv-88', name: 'Yeni Dizi', type: TitleType.dizi, year: 2024, genres: [], platforms: {});
+    app.searchSource = (q, lang) async => [film, dizi];
+    app.completeSource = (t) async => t.type == TitleType.dizi
+        ? MediaTitle(id: t.id, name: t.name, type: t.type, year: t.year, genres: const [], platforms: const {}, seasons: const [4])
+        : t;
+
+    final results = await app.search('yeni');
+    expect(results.map((t) => t.id), containsAll(['movie-77', 'tv-88']));
+
+    await app.addWatching(film);
+    final added = await app.addWatching(dizi);
+    expect(added.seasons, [4]);
+    expect(app.myFilms.map((t) => t.id), ['movie-77']);
+    expect(app.mySeries.map((t) => t.id), contains('tv-88'));
+    expect(saved!.map((t) => t.id), ['movie-77', 'tv-88']);
+
+    // Kaydedilen JSON geri yüklenebilir.
+    final copy = MediaTitle.fromJson(saved!.last.toJson());
+    expect(copy.seasons, [4]);
+    expect(copy.type, TitleType.dizi);
+
+    app.removeFromMyList(film);
+    expect(app.myFilms, isEmpty);
+  });
+
+  test('arama kaynağı yoksa katalogda arar', () async {
+    final app = AppState();
+    final r = await app.search('karanlık');
+    expect(r.map((t) => t.name), contains('Karanlık Orman'));
   });
 }

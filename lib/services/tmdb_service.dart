@@ -115,6 +115,55 @@ class TmdbService {
     };
   }
 
+  /// İsimle arama (film ve dizi birlikte). Sonuçlar hızlı gelsin diye
+  /// sezon ve platform bilgisi seçilince [complete] ile tamamlanır.
+  Future<List<MediaTitle>> search(String query, {String language = 'tr-TR'}) async {
+    final q = query.trim();
+    if (!isConfigured || q.isEmpty) return const [];
+    _language = language;
+    final res = await _get('/search/multi', {'query': q, 'include_adult': 'false'});
+    return [
+      for (final r in (res['results'] as List).cast<Map<String, dynamic>>())
+        if (r['media_type'] == 'movie' || r['media_type'] == 'tv') _fromResult(r),
+    ];
+  }
+
+  MediaTitle _fromResult(Map<String, dynamic> r) {
+    final kind = r['media_type'] as String;
+    final date = (r['release_date'] ?? r['first_air_date'] ?? '') as String;
+    final poster = r['poster_path'] as String?;
+    return MediaTitle(
+      id: '$kind-${r['id']}',
+      name: (r['title'] ?? r['name'] ?? '') as String,
+      type: kind == 'movie' ? TitleType.film : TitleType.dizi,
+      year: date.length >= 4 ? int.tryParse(date.substring(0, 4)) ?? 0 : 0,
+      genres: const [],
+      platforms: const {},
+      overview: (r['overview'] as String?) ?? '',
+      posterUrl: poster == null ? null : '$_imageBase$poster',
+    );
+  }
+
+  /// Seçilen arama sonucuna dizinin sezonlarını ve platformları ekler.
+  Future<MediaTitle> complete(MediaTitle t) async {
+    if (!isConfigured) return t;
+    final kind = t.type == TitleType.film ? 'movie' : 'tv';
+    final id = int.parse(t.id.substring(t.id.indexOf('-') + 1));
+    final platforms = await _providers(kind, id).catchError((_) => <Platform>{});
+    final seasons = t.type == TitleType.dizi ? await _seasons(id) : const <int>[];
+    return MediaTitle(
+      id: t.id,
+      name: t.name,
+      type: t.type,
+      year: t.year,
+      genres: t.genres,
+      platforms: platforms,
+      overview: t.overview,
+      seasons: seasons,
+      posterUrl: t.posterUrl,
+    );
+  }
+
   Future<List<int>> _seasons(int id) async {
     final res = await _get('/tv/$id');
     return [

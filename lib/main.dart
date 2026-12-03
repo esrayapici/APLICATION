@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -8,6 +10,7 @@ import 'l10n/l10n_helpers.dart';
 
 import 'screens/auth_gate.dart';
 import 'screens/home_shell.dart';
+import 'models/models.dart';
 import 'services/firebase_config.dart';
 import 'services/tmdb_service.dart';
 import 'state/app_state.dart';
@@ -40,9 +43,29 @@ Future<void> main() async {
     }
   }
 
+  // Aramayla eklenen film ve diziler cihazda saklanır.
+  state.onCustomTitlesChanged = (list) => prefs?.setString(
+        'customTitles',
+        jsonEncode([for (final t in list) t.toJson()]),
+      );
+  try {
+    final raw = prefs?.getString('customTitles');
+    if (raw != null) {
+      state.restoreCustomTitles([
+        for (final j in (jsonDecode(raw) as List).cast<Map<String, Object?>>()) MediaTitle.fromJson(j),
+      ]);
+    }
+  } catch (e) {
+    debugPrint('Eklenen yapımlar okunamadı: $e');
+  }
+
   final tmdb = TmdbService();
   // TMDB anahtarı verildiyse gerçek katalog yüklenir, yoksa örnek veriyle çalışır.
-  if (tmdb.isConfigured) state.loadCatalog((lang) => tmdb.fetchCatalog(language: lang));
+  if (tmdb.isConfigured) {
+    state.loadCatalog((lang) => tmdb.fetchCatalog(language: lang));
+    state.searchSource = (q, lang) => tmdb.search(q, language: lang);
+    state.completeSource = tmdb.complete;
+  }
   runApp(IzleyelimApp(state: state, firebaseReady: firebaseReady));
 }
 

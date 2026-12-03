@@ -317,4 +317,38 @@ class L10nEn extends L10n {
 
   @override
   String get groupWithLove => 'With My Love';
+
+  @override
+  String get addWatching => 'Add what I\'m watching';
+
+  @override
+  String get searchTitleHint => 'Film or series name';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String get searchStartHint =>
+      'Type the name of what you\'re watching and add it to your list.';
+
+  @override
+  String addedToList(String name) {
+    return '$name added to your list';
+  }
+
+  @override
+  String get onMyList => 'On your list';
+
+  @override
+  String get watchingFilms => 'Films I\'m watching';
+
+  @override
+  String get finishedIt => 'I finished it';
+
+  @override
+  String get searchError => 'Search failed, check your connection.';
+
+  @override
+  String get myListEmpty =>
+      'Your list is empty. Add a film or series you\'re watching.';
 }

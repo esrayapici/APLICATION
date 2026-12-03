@@ -171,5 +171,22 @@
   "authTooMany": "Too many attempts. Try again a bit later.",
   "send": "Send",
   "groupFridayNight": "Friday Night",
-  "groupWithLove": "With My Love"
+  "groupWithLove": "With My Love",
+  "addWatching": "Add what I'm watching",
+  "searchTitleHint": "Film or series name",
+  "noResults": "No results",
+  "searchStartHint": "Type the name of what you're watching and add it to your list.",
+  "addedToList": "{name} added to your list",
+  "@addedToList": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onMyList": "On your list",
+  "watchingFilms": "Films I'm watching",
+  "finishedIt": "I finished it",
+  "searchError": "Search failed, check your connection.",
+  "myListEmpty": "Your list is empty. Add a film or series you're watching."
 }

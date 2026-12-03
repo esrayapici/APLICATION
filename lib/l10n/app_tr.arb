@@ -88,5 +88,15 @@
   "authTooMany": "Çok fazla deneme yapıldı. Biraz sonra tekrar dene.",
   "send": "Gönder",
   "groupFridayNight": "Cuma Akşamı",
-  "groupWithLove": "Sevgilimle"
+  "groupWithLove": "Sevgilimle",
+  "addWatching": "Şu an izlediğimi ekle",
+  "searchTitleHint": "Film ya da dizi adı",
+  "noResults": "Sonuç bulunamadı",
+  "searchStartHint": "İzlediğin film ya da dizinin adını yaz, listene ekle.",
+  "addedToList": "{name} listene eklendi",
+  "onMyList": "Listende",
+  "watchingFilms": "İzlediğim filmler",
+  "finishedIt": "Bitirdim",
+  "searchError": "Arama yapılamadı, internetini kontrol et.",
+  "myListEmpty": "Listen boş. İzlediğin bir film ya da diziyi ekle."
 }
