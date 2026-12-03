@@ -49,4 +49,29 @@ void main() {
     expect(list.first.posterUrl, endsWith('/a.jpg'));
     expect(list.last.seasons, [8, 6]); // özel bölümler (sezon 0) hariç
   });
+
+  test('isimle arama film ve diziyi bulur, seçilen dizinin sezonları tamamlanır', () async {
+    final client = MockClient((req) async {
+      final p = req.url.path;
+      Object body = switch (p) {
+        '/3/search/multi' => {'results': [
+            {'id': 7, 'media_type': 'tv', 'name': 'Dizi Z', 'first_air_date': '2018-02-01', 'poster_path': '/z.jpg'},
+            {'id': 8, 'media_type': 'movie', 'title': 'Film Y', 'release_date': '2022-03-01'},
+            {'id': 9, 'media_type': 'person', 'name': 'Oyuncu'},
+          ]},
+        '/3/tv/7/watch/providers' => {'results': {'TR': {'flatrate': [{'provider_name': 'Netflix'}]}}},
+        '/3/tv/7' => {'seasons': [{'season_number': 1, 'episode_count': 10}]},
+        _ => throw StateError('beklenmeyen istek $p'),
+      };
+      return http.Response(jsonEncode(body), 200, headers: {'content-type': 'application/json; charset=utf-8'});
+    });
+    final tmdb = TmdbService(client: client, apiKey: 'k');
+    final found = await tmdb.search('z');
+    expect(found.map((t) => t.id), ['tv-7', 'movie-8']);
+    expect(found.first.type, TitleType.dizi);
+    expect(found.first.posterUrl, endsWith('/z.jpg'));
+    final full = await tmdb.complete(found.first);
+    expect(full.seasons, [10]);
+    expect(full.platforms, {Platform.netflix});
+  });
 }

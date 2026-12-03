@@ -1,0 +1,192 @@
+{
+  "@@locale": "en",
+  "appTitle": "Popmatch",
+  "tagline": "Pick together with friends, watch spoiler-free.",
+  "navMatch": "Match",
+  "navSeries": "My series",
+  "navProfile": "Profile",
+  "you": "You",
+  "friendFallback": "Friend",
+  "film": "Film",
+  "series": "Series",
+  "all": "All",
+  "tagFilm": "FILM",
+  "tagSeries": "SERIES",
+  "seriesSeasons": "Series · {count, plural, =1{1 season} other{{count} seasons}}",
+  "@seriesSeasons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "watchingWithWho": "WHO'S WATCHING TONIGHT?",
+  "chooseGroup": "Choose group",
+  "matches": "Matches",
+  "noMatchesYet": "No matches yet.",
+  "deckEmpty": "Nothing left to vote on for this group.",
+  "pass": "Skip",
+  "like": "Like",
+  "stampLike": "WATCH",
+  "stampPass": "NOPE",
+  "everyoneAgrees": "EVERYONE AGREES",
+  "itsAMatch": "It's a match!",
+  "wantToWatch": "{names} want to watch",
+  "@wantToWatch": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "letsWatch": "Let's watch",
+  "groupOnlyMe": "Just me",
+  "groupAllFriends": "All my friends",
+  "notStarted": "Not started",
+  "episodeShort": "S{season}E{episode}",
+  "@episodeShort": {
+    "placeholders": {
+      "season": {
+        "type": "int"
+      },
+      "episode": {
+        "type": "int"
+      }
+    }
+  },
+  "friendsWatching": "{count, plural, =0{No friends watching} =1{1 friend watching} other{{count} friends watching}}",
+  "@friendsWatching": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "markNextWatched": "I watched the next episode",
+  "follow": "Follow",
+  "startFollowing": "Start following",
+  "youAt": "You: {episode}",
+  "@youAt": {
+    "placeholders": {
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "episodesWatched": "{watched}/{total} episodes",
+  "@episodesWatched": {
+    "placeholders": {
+      "watched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "friends": "Friends",
+  "noFriendWatching": "None of your friends watch this series.",
+  "episodes": "Episodes",
+  "tapLastWatched": "Tap the last episode you watched.",
+  "seasonN": "Season {n}",
+  "@seasonN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "resetProgress": "Reset progress",
+  "aheadOfYou": "Ahead of you",
+  "chat": "Chat",
+  "noSharedEpisode": "You haven't watched a shared episode yet",
+  "safeZone": "Safe zone: up to {episode}",
+  "@safeZone": {
+    "placeholders": {
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "messagesLoadError": "Couldn't load messages. Check your connection.",
+  "friendAheadHint": "Your friend is ahead. Later episodes' messages unlock as you watch.",
+  "chatOpensHint": "Chat opens once you've both watched at least one episode.",
+  "typeMessage": "Type a message",
+  "spoilerHidden": "Spoiler hidden. Unlocks when you watch this episode.",
+  "mySubscriptions": "My subscriptions",
+  "subscriptionsHint": "Group picks are filtered by the group's subscriptions.",
+  "noFriendsYet": "No friends yet. Share your friend code or enter one.",
+  "friendAdded": "{name} added as a friend.",
+  "@friendAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hello": "Hi, {name}",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "signOut": "Sign out",
+  "yourFriendCode": "Your friend code",
+  "copy": "Copy",
+  "codeCopied": "Code copied.",
+  "friendsCode": "Friend's code",
+  "add": "Add",
+  "language": "Language",
+  "systemLanguage": "Phone language",
+  "errFriendNotFound": "No user found with this code.",
+  "errOwnCode": "That's your own code.",
+  "errSignInToAdd": "Sign in to add friends.",
+  "errGeneric": "Something went wrong ({code}).",
+  "@errGeneric": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "yourName": "Your name",
+  "enterName": "Enter your name",
+  "max40": "At most 40 characters",
+  "email": "Email",
+  "enterValidEmail": "Enter a valid email",
+  "password": "Password",
+  "min6": "At least 6 characters",
+  "createAccount": "Create account",
+  "signIn": "Sign in",
+  "haveAccount": "I already have an account",
+  "newAccount": "Create a new account",
+  "tryDemo": "Try with sample data",
+  "authInvalidEmail": "Invalid email address.",
+  "authEmailInUse": "An account already exists with this email. Try signing in.",
+  "authWeakPassword": "Password must be at least 6 characters.",
+  "authWrongCredentials": "Wrong email or password.",
+  "authNoNetwork": "No internet connection.",
+  "authTooMany": "Too many attempts. Try again a bit later.",
+  "send": "Send",
+  "groupFridayNight": "Friday Night",
+  "groupWithLove": "With My Love",
+  "addWatching": "Add what I'm watching",
+  "searchTitleHint": "Film or series name",
+  "noResults": "No results",
+  "searchStartHint": "Type the name of what you're watching and add it to your list.",
+  "addedToList": "{name} added to your list",
+  "@addedToList": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onMyList": "On your list",
+  "watchingFilms": "Films I'm watching",
+  "finishedIt": "I finished it",
+  "searchError": "Search failed, check your connection.",
+  "myListEmpty": "Your list is empty. Add a film or series you're watching."
+}
