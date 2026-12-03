@@ -10,7 +10,7 @@ class L10nRo extends L10n {
   L10nRo([String locale = 'ro']) : super(locale);
 
   @override
-  String get appTitle => 'İzleyelim';
+  String get appTitle => 'Popmatch';
 
   @override
   String get tagline =>

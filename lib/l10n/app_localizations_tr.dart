@@ -10,7 +10,7 @@ class L10nTr extends L10n {
   L10nTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'İzleyelim';
+  String get appTitle => 'Popmatch';
 
   @override
   String get tagline => 'Arkadaşlarınla birlikte seç, spoilersız izle.';

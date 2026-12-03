@@ -10,7 +10,7 @@ class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'İzleyelim';
+  String get appTitle => 'Popmatch';
 
   @override
   String get tagline => 'Pick together with friends, watch spoiler-free.';

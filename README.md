@@ -1,4 +1,4 @@
-# İzleyelim
+# Popmatch
 
 Arkadaşlarla birlikte film/dizi seçme ve spoilersız dizi takibi uygulaması (Flutter, önce Android, sonra iOS).
 
@@ -31,7 +31,7 @@ flutter test
 ## Telefona kurulacak APK
 
 Her gönderimde GitHub Actions testleri çalıştırır ve bir APK derler.
-Actions sekmesinde son çalışmayı açın, en alttaki **izleyelim-apk** dosyasını indirin,
+Actions sekmesinde son çalışmayı açın, en alttaki **popmatch-apk** dosyasını indirin,
 zip'ten çıkan `app-release.apk` dosyasını telefona atıp kurun.
 Gerçek afişler ve katalog için repo ayarlarında `TMDB_API_KEY` sırrı tanımlı olmalı
 (Settings > Secrets and variables > Actions). Firebase için `FIREBASE_*` sırları da eklenebilir.
